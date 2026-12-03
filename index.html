@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🎭 История юмора · 50 великих шуток</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@700;900&family=Nunito:wght@800;900&display=swap');
+
+  :root {
+    --bg: #0a0518;
+    --bg2: #1a0f2e;
+    --p1: #8b5cf6; --p2: #ff8fb1; --cyan: #22d3ee; --gold: #ffce54;
+    --green: #4ade80; --orange: #f97316; --red: #ff6b6b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { overflow-x: hidden; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: radial-gradient(ellipse at top left, #2a1a4a 0%, transparent 60%),
+                radial-gradient(ellipse at bottom right, #0a0518 0%, transparent 60%),
+                linear-gradient(180deg, var(--bg2), var(--bg));
+    background-attachment: fixed;
+    color: #e2e8f0; min-height: 100vh;
+    padding: 20px 16px 100px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 24px; }
+  .logo { font-size: 52px; display: inline-block; animation: float 3s ease-in-out infinite; filter: drop-shadow(0 10px 24px rgba(255,206,84,.4)); }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  h1 {
+    font-size: clamp(22px, 5vw, 30px); font-family: 'Comfortaa', sans-serif;
+    background: linear-gradient(135deg, var(--gold), var(--p2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 8px;
+  }
+  header p { font-size: 14px; color: #94a3b8; font-weight: 700; max-width: 620px; margin: 0 auto; line-height: 1.5; }
+
+  .progress-bar {
+    display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    margin: 20px 0 24px;
+  }
+  .p-chip {
+    background: rgba(30,41,59,.85);
+    border: 1px solid rgba(139,92,246,.35);
+    border-radius: 14px; padding: 8px 14px;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 12px; font-weight: 900;
+    color: var(--gold);
+    display: flex; align-items: center; gap: 6px;
+    backdrop-filter: blur(10px);
+  }
+  .p-chip b { color: #fff; font-size: 14px; }
+
+  .tabs {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 12px 24px;
+    background: rgba(30,41,59,.8);
+    border: 2px solid rgba(139,92,246,.25);
+    border-radius: 16px;
+    color: #cbd5e1;
+    font-family: 'Comfortaa', sans-serif;
+    font-size: 14px; font-weight: 900;
+    cursor: pointer; transition: .25s;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tab-btn:hover { border-color: var(--p1); background: rgba(139,92,246,.15); color: #fff; }
+  .tab-btn.active {
+    background: linear-gradient(135deg, var(--p1), #6b46c1);
+    border-color: var(--p1); color: #fff;
+    box-shadow: 0 8px 24px rgba(139,92,246,.4);
+  }
+
+  .tab-content { display: none; animation: fadeIn .4s ease; }
+  .tab-content.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ====== ВРЕМЕННАЯ ЛИНИЯ ====== */
+  .timeline-intro {
+    text-align: center; margin-bottom: 24px;
+    background: rgba(139,92,246,.08);
+    border: 1px solid rgba(139,92,246,.25);
+    border-radius: 16px; padding: 16px 20px;
+    font-size: 14px; line-height: 1.6; color: #cbd5e1;
+  }
+  .timeline-intro b { color: var(--gold); }
+
+  .timeline { position: relative; padding-left: 40px; max-width: 780px; margin: 0 auto; }
+  .timeline::before {
+    content: ''; position: absolute; left: 18px; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, transparent, var(--p1) 10%, var(--p2) 50%, var(--gold) 90%, transparent);
+    border-radius: 2px;
+  }
+  .tl-event { position: relative; margin-bottom: 20px; }
+  .tl-event::before {
+    content: ''; position: absolute; left: -29px; top: 20px; width: 16px; height: 16px;
+    border-radius: 50%; background: var(--p1); border: 3px solid var(--bg);
+    box-shadow: 0 0 0 4px rgba(139,92,246,.3); transition: .3s; z-index: 1;
+  }
+  .tl-event.studied::before {
+    background: var(--green);
+    box-shadow: 0 0 0 4px rgba(74,222,128,.35), 0 0 16px rgba(74,222,128,.6);
+  }
+  .tl-card {
+    background: linear-gradient(180deg, rgba(30,41,59,.9), rgba(15,23,42,.9));
+    border: 2px solid rgba(139,92,246,.25); border-radius: 16px;
+    padding: 18px 20px; cursor: pointer; transition: .25s; backdrop-filter: blur(10px);
+  }
+  .tl-card:hover { border-color: var(--p1); transform: translateX(4px); box-shadow: 0 10px 30px rgba(139,92,246,.25); }
+  .tl-event.studied .tl-card { border-color: rgba(74,222,128,.5); }
+  .tl-year {
+    display: inline-block; padding: 4px 12px;
+    background: linear-gradient(135deg, var(--gold), #f59e0b);
+    color: #1e293b; font-family: 'Comfortaa', sans-serif;
+    font-weight: 900; font-size: 12px; border-radius: 10px; margin-bottom: 8px;
+  }
+  .tl-name { font-family: 'Comfortaa', sans-serif; font-size: 17px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .tl-theory {
+    display: inline-block; padding: 3px 10px;
+    background: rgba(34,211,238,.15); border: 1px solid rgba(34,211,238,.4);
+    color: var(--cyan); font-size: 11px; font-weight: 800; border-radius: 10px; margin-bottom: 10px;
+  }
+  .tl-quote {
+    font-size: 14px; color: #cbd5e1; font-style: italic; line-height: 1.55;
+    border-left: 3px solid var(--p2); padding-left: 12px; margin-bottom: 10px;
+  }
+  .tl-detail {
+    display: none; font-size: 13px; line-height: 1.6; color: #94a3b8;
+    padding-top: 10px; margin-top: 10px; border-top: 1px dashed rgba(139,92,246,.3);
+    animation: slideDown .3s ease;
+  }
+  .tl-card.expanded .tl-detail { display: block; }
+  @keyframes slideDown { from { opacity: 0; max-height: 0; } to { opacity: 1; max-height: 400px; } }
+  .tl-hint { font-size: 11px; color: rgba(139,92,246,.8); font-weight: 800; margin-top: 8px; display: flex; align-items: center; gap: 4px; }
+  .tl-card.expanded .tl-hint { color: var(--green); }
+
+  /* ====== ИГРА ШУТОК ====== */
+  .jokes-intro {
+    text-align: center; margin-bottom: 20px;
+    background: rgba(255,206,84,.08); border: 1px solid rgba(255,206,84,.25);
+    border-radius: 16px; padding: 16px 20px; font-size: 14px; line-height: 1.6; color: #cbd5e1;
+  }
+  .jokes-intro b { color: var(--gold); }
+
+  .jokes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+
+  .joke-card {
+    background: linear-gradient(180deg, rgba(30,41,59,.95), rgba(15,23,42,.95));
+    border: 2px solid rgba(139,92,246,.25); border-radius: 18px;
+    padding: 18px; cursor: pointer; transition: .25s; position: relative; overflow: hidden;
+  }
+  .joke-card:hover { border-color: var(--p1); transform: translateY(-3px); box-shadow: 0 12px 30px rgba(139,92,246,.25); }
+  .joke-card.studied {
+    border-color: rgba(74,222,128,.6);
+    background: linear-gradient(180deg, rgba(20,50,35,.5), rgba(15,23,42,.95));
+  }
+  .joke-num {
+    position: absolute; top: 12px; right: 14px;
+    font-family: 'Comfortaa', sans-serif; font-size: 32px; font-weight: 900;
+    color: rgba(139,92,246,.18); line-height: 1;
+  }
+  .joke-card.studied .joke-num { color: rgba(74,222,128,.25); }
+  .joke-icon { font-size: 26px; margin-bottom: 8px; display: inline-block; }
+  .joke-source {
+    display: inline-block; padding: 3px 10px;
+    background: rgba(255,143,177,.12); border: 1px solid rgba(255,143,177,.35);
+    color: var(--p2); font-size: 10.5px; font-weight: 900; border-radius: 8px;
+    margin-bottom: 8px; font-style: italic;
+  }
+  .joke-construction-tag {
+    display: inline-block; padding: 3px 10px;
+    background: rgba(34,211,238,.12); border: 1px solid rgba(34,211,238,.35);
+    color: var(--cyan); font-size: 10.5px; font-weight: 900; border-radius: 8px;
+    margin-bottom: 10px; margin-left: 4px; text-transform: uppercase; letter-spacing: .5px;
+  }
+  .joke-text { font-size: 14.5px; line-height: 1.55; color: #f1f5f9; font-weight: 700; margin-bottom: 10px; }
+  .joke-reveal { display: none; padding-top: 12px; margin-top: 12px; border-top: 1px dashed rgba(139,92,246,.3); animation: slideDown .3s ease; }
+  .joke-card.expanded .joke-reveal { display: block; }
+  .joke-reveal-title { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .8px; color: var(--gold); margin-bottom: 6px; }
+  .joke-reveal-text { font-size: 13px; line-height: 1.55; color: #cbd5e1; }
+  .joke-hint { font-size: 11px; font-weight: 800; color: rgba(139,92,246,.8); display: flex; align-items: center; gap: 4px; margin-top: 8px; }
+  .joke-card.studied .joke-hint { color: var(--green); }
+
+  /* ====== ФУТЕР ====== */
+  .credits { text-align: center; margin-top: 30px; font-size: 12px; color: rgba(148,163,184,.6); line-height: 1.6; }
+  .credits b { color: var(--gold); }
+
+  /* ====== РЕКЛАМА ====== */
+  .corner-ad {
+    position: fixed; right: 14px; bottom: 14px; z-index: 10; max-width: 260px;
+    background: linear-gradient(135deg, rgba(30,41,59,.95), rgba(15,23,42,.95));
+    border: 1px solid rgba(139,92,246,.35); border-radius: 16px; padding: 12px 14px;
+    backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,.5);
+    opacity: .7; transition: opacity .3s, transform .3s, max-width .35s, padding .35s, border-radius .35s, width .35s, height .35s;
+    font-family: 'Comfortaa', sans-serif; font-size: 12px;
+  }
+  .corner-ad:hover { opacity: 1; transform: translateY(-2px); }
+  .corner-ad.collapsed {
+    max-width: 46px; width: 46px; height: 46px; padding: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; overflow: hidden; cursor: pointer;
+  }
+  .corner-ad.collapsed > *:not(.ad-toggle) { display: none; }
+  .corner-ad.collapsed .ad-toggle { position: static; font-size: 20px; width: auto; height: auto; background: transparent; }
+  .corner-ad.collapsed .ad-toggle::before { content: '📢'; }
+  .ad-toggle {
+    position: absolute; top: 6px; right: 6px; width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(255,255,255,.12); border: none; color: #fff; font-size: 14px; font-weight: 900;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .2s; z-index: 2;
+  }
+  .ad-toggle:hover { background: rgba(255,107,107,.7); }
+  .corner-ad-tag { font-size: 9px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 5px; display: flex; align-items: center; gap: 5px; }
+  .corner-ad-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: pulseDot 2s ease-in-out infinite; }
+  @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+  .corner-ad-title { color: #fff; font-weight: 900; font-size: 12.5px; line-height: 1.3; margin-bottom: 4px; }
+  .corner-ad-text { color: rgba(148,163,184,.8); font-size: 10.5px; margin-bottom: 8px; }
+  .corner-ad-links { display: flex; flex-direction: column; gap: 6px; }
+  .corner-ad-links a { display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; background: rgba(139,92,246,.2); border: 1px solid rgba(139,92,246,.4); border-radius: 10px; color: #fff; font-size: 10.5px; font-weight: 900; text-decoration: none; transition: all .2s; line-height: 1.3; }
+  .corner-ad-links a:hover { background: rgba(139,92,246,.4); border-color: var(--p1); transform: translateX(2px); }
+  .corner-ad-links a.primary { background: linear-gradient(135deg, var(--gold), #f59e0b); border-color: var(--gold); color: #1e293b; }
+
+  .confetti { position: fixed; z-index: 999; pointer-events: none; font-size: 24px; animation: fly 1.6s ease-out forwards; }
+  @keyframes fly { to { transform: translate(var(--tx), var(--ty)) rotate(720deg); opacity: 0; } }
+
+  @media(max-width: 600px) {
+    .timeline { padding-left: 32px; }
+    .timeline::before { left: 12px; }
+    .tl-event::before { left: -25px; }
+    .jokes-grid { grid-template-columns: 1fr; }
+    .tab-btn { padding: 10px 16px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo">🎭</div>
+    <h1>История юмора</h1>
+    <p>От античных философов до великих писателей и политиков — как менялось понимание смеха и какие шутки вошли в историю</p>
+  </header>
+
+  <div class="progress-bar">
+    <div class="p-chip">📜 Изучено эпох: <b id="tlProgress">0</b> / 12</div>
+    <div class="p-chip">😂 Разобрано шуток: <b id="jokeProgress">0</b> / 50</div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('timeline', this)">📜 Временная линия</button>
+    <button class="tab-btn" onclick="switchTab('jokes', this)">😂 50 великих шуток</button>
+  </div>
+
+  <div id="timelineTab" class="tab-content active">
+    <div class="timeline-intro">
+      💡 <b>Как пользоваться:</b> нажми на любую карточку, чтобы узнать, как этот мыслитель или режиссёр объяснял природу смеха.
+    </div>
+    <div class="timeline" id="timelineContainer"></div>
+  </div>
+
+  <div id="jokesTab" class="tab-content">
+    <div class="jokes-intro">
+      💡 <b>Правила игры:</b> прочитай шутку и попробуй угадать, какая конструкция в ней работает. Нажми на карточку — увидишь разбор и исторический источник.
+    </div>
+    <div class="jokes-grid" id="jokesContainer"></div>
+  </div>
+
+  <div class="credits">
+    <b>Мягкая математика</b> · на основе работ Платона, Аристотеля, Канта, Шопенгауэра, Бергсона, Фрейда,<br>
+    комедии дель арте, Чарли Чаплина, Дарио Фо и Эдгара Райта
+  </div>
+</div>
+
+<aside class="corner-ad" id="cornerAd">
+  <button class="ad-toggle" onclick="toggleAd(event)" aria-label="Свернуть">×</button>
+  <div class="corner-ad-tag">Мягкая математика</div>
+  <div class="corner-ad-title">Математика и soft skills</div>
+  <div class="corner-ad-text">Без стресса · 3–11 класс · онлайн</div>
+  <div class="corner-ad-links">
+    <a class="primary" href="https://vk.com/smartskillsmaria" target="_blank">📢 Подписаться</a>
+    <a href="https://vk.com/im/convo/-229273902?entrypoint=community_page&tab=all" target="_blank">✉️ Марии Абрамовой</a>
+  </div>
+</aside>
+
+<script>
+/* ================================================================
+   ВРЕМЕННАЯ ЛИНИЯ
+================================================================ */
+const timelineData = [
+  {
+    year: '428–348 до н.э.', name: 'Платон', theory: 'Теория превосходства',
+    quote: '«Смешное — это порок, который доставляет удовольствие другим, а не нам самим».',
+    detail: 'Платон считал смех проявлением злобы и зависти. Мы смеёмся над чужой глупостью, потому что чувствуем себя выше. Это самая старая, самая «тёмная» теория — но именно из неё родилась вся сатира и комедия характеров.'
+  },
+  {
+    year: '384–322 до н.э.', name: 'Аристотель', theory: 'Первое определение комедии',
+    quote: '«Комедия — это воспроизведение худших людей, но не в смысле полной порочности, а в смысле смешного».',
+    detail: 'Ученик Платона смягчил позицию учителя. Смешное для Аристотеля — не порок, а «частица безобразного, не причиняющая страдания». Это открыло путь всей европейской комедии: смеяться можно и полезно, если не унижаешь.'
+  },
+  {
+    year: '106–43 до н.э.', name: 'Цицерон', theory: 'Риторика и оратор',
+    quote: '«Юмор — это умение найти смешное там, где его не ищут».',
+    detail: 'Римский оратор первым систематизировал юмор как инструмент речи. В его трудах — типология шуток (двусмысленность, игра слов, ирония). Именно Цицерон доказал: шутка — это инструмент убеждения, а не «просто веселье».'
+  },
+  {
+    year: 'XVI век', name: 'Комедия дель арте', theory: 'Импровизация и маска',
+    quote: '«Маска знает больше, чем актёр под ней».',
+    detail: 'Итальянский уличный театр дал миру принцип «stock-персонажа» (одна гипертрофированная черта) и импровизацию внутри «скелета» сцены. Отсюда — принцип «Да, и…» в современной импровизации и все типажи ситкомов.'
+  },
+  {
+    year: '1588–1679', name: 'Томас Гоббс', theory: 'Теория превосходства (2.0)',
+    quote: '«Смех — это внезапная слава, возникающая из осознания, что мы не так глупы, как другие».',
+    detail: 'Английский философ обновил теорию Платона. Смех — это «внезапное торжество» от сравнения себя с кем-то менее удачливым. Именно поэтому так популярны «шутки про чужие провалы» — но именно поэтому же самоирония считается благороднее: ты сам становишься «объектом», снимая агрессию.'
+  },
+  {
+    year: '1724–1804', name: 'Иммануил Кант', theory: 'Теория несовместимости',
+    quote: '«Смех — это эмоция от превращения напряжённого ожидания в ничто».',
+    detail: 'Кант первым описал механизм панчлайна: сетап создаёт ожидание, а финал его резко обнуляет. Это и есть «разрыв шаблона», на котором построена вся современная комедия — от стендапа до мемов.'
+  },
+  {
+    year: '1788–1860', name: 'Артур Шопенгауэр', theory: 'Несовместимость понятия и реальности',
+    quote: '«Смех — это внезапное осознание несовпадения между понятием и реальным объектом».',
+    detail: 'Шопенгауэр углубил Канта. Шутка работает, когда абстрактная идея вдруг «не сходится» с конкретным примером. Отсюда — «шутки-обманы», где слово означает не то, что мы думали.'
+  },
+  {
+    year: '1856–1939', name: 'Зигмунд Фрейд', theory: 'Теория высвобождения',
+    quote: '«Шутка — это безопасный клапан для того, что общество запрещает».',
+    detail: 'Фрейд считал смех сбросом психической энергии, накопленной из-за социальных табу. Остроумие (по Фрейду) — это «психическая экономия»: короткий панчлайн высвобождает энергию, накопленную долгим ожиданием.'
+  },
+  {
+    year: '1859–1941', name: 'Анри Бергсон', theory: 'Механическое на живом',
+    quote: '«Смешное — это механическое, наложенное на живое».',
+    detail: 'Французский философ сказал: мы смеёмся, когда живое вдруг ведёт себя как машина (человек-автомат, повторяющий жест, персонаж-марионетка). Отсюда — вся комедия Чаплина, клоунада, буффонада.'
+  },
+  {
+    year: '1889–1977', name: 'Чарли Чаплин', theory: 'Визуальная комедия',
+    quote: '«Я не говорю на языке. Я говорю телом».',
+    detail: 'Великий комик немого кино доказал: шутка может жить без слов. Его приёмы — точный ритм, повторяющийся жест, «механичность» тела — до сих пор лежат в основе всей визуальной комедии: от мультфильмов до TikTok.'
+  },
+  {
+    year: '1926–2016', name: 'Дарио Фо', theory: 'Гротеск и «камера в голове»',
+    quote: '«У каждого зрителя в голове есть камера. Управляй ею».',
+    detail: 'Нобелевский лауреат, актёр и драматург. Учил: рассказчик — это режиссёр воображения зрителя. Меняй «планы» (крупный, общий), фокусируй внимание на деталях, создавай «монтаж» в голове слушателя.'
+  },
+  {
+    year: '1974 — наши дни', name: 'Эдгар Райт', theory: '7 принципов визуальной комедии',
+    quote: '«Комедия — это ритм. Не важно, что ты говоришь, важно — как ты это монтируешь».',
+    detail: 'Британский режиссёр («Зомби по имени Шон») сформулировал 7 принципов: «вход/выход с кадра», «cut-to-reveal», «matching transitions», «звуковой эффект как комментарий», «действие под музыку», «драматический свет» и «ритм монтажа».'
+  }
+];
+
+/* ================================================================
+   50 БЕЗОПАСНЫХ ИСТОРИЧЕСКИХ ШУТОК (БЕЗ ФИЗИОЛОГИИ И УНИЖЕНИЙ)
+================================================================ */
+const jokesData = [
+  {
+    icon: '🩺',
+    source: '«Филогелос», Древняя Греция, IV в. н.э.',
+    construction: 'Ложное направление',
+    text: 'Ученик приходит к врачу: «Доктор, когда я просыпаюсь, у меня кружится голова, а через полчаса проходит». Врач: «Ну так просыпайтесь на полчаса позже».',
+    detail: 'Сетап обещает медицинский совет, а панчлайн предлагает абсурдно простое «решение» — не лечить причину, а сдвинуть время. Смех — от несовпадения ожидаемой помощи и реального ответа.'
+  },
+  {
+    icon: '🏛️',
+    source: '«Филогелос», Древняя Греция',
+    construction: 'Абсурд',
+    text: 'Педант упал в бассейн и долго звал на помощь рабов, но его никто не слышал. Тогда он сказал сам себе: «Дурак я, надо мне вылезти и отстегать их всех: тогда уж они послушаются и спустят мне лестницу».',
+    detail: 'Парадоксальная логика: чтобы рабы послушались, нужно их наказать, но для этого нужно сначала вылезти. Смех — от «слишком разумного» поведения, которое приводит к абсурду.'
+  },
+  {
+    icon: '🔮',
+    source: '«Филогелос», Древняя Греция',
+    construction: 'Ложное направление',
+    text: 'Человек спрашивает у прорицателя о своей семье. Тот отвечает: «Все здоровы, в том числе твой отец». Человек говорит: «Но мой отец умер десять лет назад». Прорицатель: «Значит, ты не знаешь, кто твой настоящий отец».',
+    detail: 'Сетап — обычный вопрос к прорицателю. Панчлайн — абсурдное «объяснение», которое переворачивает ситуацию. Смех — от наглости «логики».'
+  },
+  {
+    icon: '💰',
+    source: '«Филогелос», Древняя Греция',
+    construction: 'Абсурд',
+    text: 'Скупой, составляя завещание, назначил наследником самого себя.',
+    detail: 'Логический парадокс: завещание нужно, чтобы передать имущество после смерти, но скупой не хочет отдавать его даже себе. Одна фраза — и весь характер раскрыт.'
+  },
+  {
+    icon: '🫒',
+    source: '«Филогелос», Древняя Греция',
+    construction: 'Гипербола',
+    text: 'Скупого спрашивают, почему он ест только оливки. Он отвечает: «Чтобы иметь внешнее вместо мяса, внутреннее вместо дров, а когда я ем их, вытирая голову губкой, мне не нужна баня».',
+    detail: 'Преувеличение бережливости до полного абсурда: оливка используется как мясо, дрова и баня одновременно. Смех — от масштаба «экономии».'
+  },
+  {
+    icon: '🐎',
+    source: '«Филогелос», Древняя Греция',
+    construction: 'Правило трёх (в диалоге)',
+    text: 'Человек говорит торговцу: «Конь, которого ты мне продал, умер». Торговец: «Клянусь богами, когда он был у меня, он никогда такого не делал!»',
+    detail: 'Три шага: покупатель сообщает факт → торговец защищается → панчлайн показывает, что защита абсурдна. Классическая структура «обвинение — оправдание — разоблачение».'
+  },
+  {
+    icon: '🍳',
+    source: 'Цицерон, Древний Рим, I в. до н.э.',
+    construction: 'Игра слов',
+    text: 'О человеке по имени Кок, который купил государственную должность, устроив роскошный обед, Цицерон сказал: «С полным правом он добился государственной должности».',
+    detail: 'Игра слов: coquus (повар) и cogere (добиваться). Кок «добился» должности поварским искусством. Смех — от двойного смысла, который виден только знающим латынь.'
+  },
+  {
+    icon: '🪑',
+    source: 'Цицерон, Древний Рим',
+    construction: 'Ложное направление',
+    text: 'Цицерон сказал человеку, который часто менял политическую позицию: «Я бы принял тебя здесь, если бы у меня было место». Тот ответил: «Удивляюсь, что у тебя нет места, ведь ты обычно сидишь на двух стульях».',
+    detail: 'Двойное ложное направление: сначала Цицерон «намекает» на занятость, а оппонент переворачивает намёк, обвиняя самого Цицерона в двуличии. Смех — от зеркального разворота.'
+  },
+  {
+    icon: '📜',
+    source: 'Марциал, Древний Рим, I в. н.э.',
+    construction: 'Ирония',
+    text: '«Ты хочешь, Павел, чтобы я писал стихи против Лициски. Я бы написал, но боюсь, что ты попросишь меня прочитать их».',
+    detail: 'Ирония: поэт соглашается «выполнить просьбу», но вставляет условие, которое делает выполнение невыносимым. Смех — от узнавания социальной ситуации.'
+  },
+  {
+    icon: '🎭',
+    source: 'Аристофан, Древняя Греция, V в. до н.э. (пример в стиле)',
+    construction: 'Гипербола / карикатура',
+    text: '«Он был так богат, что его дом был больше, чем город, в котором он стоял».',
+    detail: 'Классическая гипербола: богатство преувеличено до абсурда, но сохраняет узнаваемую социальную сатиру.'
+  },
+  {
+    icon: '⚔️',
+    source: 'Плутарх, Древняя Греция, I–II в. н.э.',
+    construction: 'Игра слов',
+    text: 'Царь Филипп, получив перелом ключицы, сказал врачу: «Ну что ж, теперь у меня есть повод жаловаться на судьбу».',
+    detail: 'Каламбур: «ключица» (clavicula) и «ключ» (clavis) — игра на латыни. Смех — от неожиданного использования медицинского факта для философской шутки.'
+  },
+  {
+    icon: '🐰',
+    source: 'Средневековый английский манускрипт, XV в.',
+    construction: 'Абсурд',
+    text: '«Я видел, как заяц убил охотника, а петух пропел так громко, что разбудил мёртвого».',
+    detail: 'Средневековая «перевёрнутая» шутка: мир наизнанку. Смех — от нарушения всех привычных законов реальности.'
+  },
+  {
+    icon: '🩺',
+    source: 'Поджо Браччолини, «Фацетии», 1470 (пример в духе)',
+    construction: 'Абсурд',
+    text: 'Человек приходит к врачу и говорит: «Доктор, мне кажется, я — собака». Врач: «Хорошо, ложитесь на кушетку». Человек: «Мне нельзя, я же собака».',
+    detail: 'Логический парадокс: персонаж отрицает свою человеческую природу, но ведёт себя абсолютно по-человечески, подчиняясь правилам.'
+  },
+  {
+    icon: '✒️',
+    source: 'Уильям Шекспир, «Много шума из ничего», 1598 (по мотивам)',
+    construction: 'Игра слов',
+    text: 'Бенедикт: «Я не женюсь, пока не встречу женщину, которая будет красивее, умнее и добрее, чем все остальные». Беатриче: «Тогда ты умрёшь холостяком».',
+    detail: 'Классический обмен колкостями: сетап — идеалистическое условие, панчлайн — реалистичное обнуление.'
+  },
+  {
+    icon: '🧠',
+    source: 'Блез Паскаль, «Письма к провинциалу», 1657',
+    construction: 'Самоирония',
+    text: '«Я написал это письмо длиннее обычного, потому что у меня не было времени написать короче».',
+    detail: 'Самоирония: признание в «недостатке времени» парадоксально объясняет длину текста. Смех — от неожиданной честности.'
+  },
+  {
+    icon: '🎩',
+    source: 'Оскар Уайльд, «Идеальный муж», 1895',
+    construction: 'Игра слов',
+    text: '«Я могу устоять против всего, кроме соблазна».',
+    detail: 'Парадокс: сила воли утверждается через признание слабости. Смех — от логического выверта.'
+  },
+  {
+    icon: '📚',
+    source: 'Марк Твен, 1897',
+    construction: 'Гипербола / самоирония',
+    text: '«Слухи о моей смерти сильно преувеличены».',
+    detail: 'Классическая самоироничная гипербола. Смех — от того, что «преувеличены» только слухи, а не сама смерть.'
+  },
+  {
+    icon: '📰',
+    source: 'Марк Твен, XIX в.',
+    construction: 'Ложное направление',
+    text: '«Правда — самое драгоценное, что у нас есть. Давайте её экономить».',
+    detail: 'Сетап обещает «беречь правду», панчлайн превращает это в оправдание лжи. Смех — от неожиданного поворота.'
+  },
+  {
+    icon: '🎬',
+    source: 'Джордж Бернард Шоу, XX в.',
+    construction: 'Самоирония',
+    text: '«Я часто цитирую себя. Это придаёт остроту моей речи».',
+    detail: 'Самоирония: признание в самолюбовании подаётся как «приём». Смех — от узнавания.'
+  },
+  {
+    icon: '🎤',
+    source: 'Уинстон Черчилль, XX в.',
+    construction: 'Ирония',
+    text: '«Когда я за границей, я всегда следую правилу не нападать на правительство моей страны. Я наверстываю упущенное дома».',
+    detail: 'Ирония: «правило» оказывается лишь отсрочкой. Смех — от политической сатиры.'
+  },
+  {
+    icon: '🐷',
+    source: 'Уинстон Черчилль, XX в.',
+    construction: 'Неожиданное сравнение',
+    text: '«Я люблю свиней. Собаки смотрят на нас снизу вверх. Кошки смотрят сверху вниз. Только свиньи смотрят на нас как на равных».',
+    detail: 'Сравнение людей с животными через взгляд. Смех — от неожиданного «равенства» со свиньёй.'
+  },
+  {
+    icon: '🇺🇸',
+    source: 'Джон Кеннеди, XX в. (приписывается)',
+    construction: 'Самоирония',
+    text: '«Вы понимаете, какую ответственность я несу? Я единственный человек, стоящий между Ричардом Никсоном и Белым домом».',
+    detail: 'Самоирония: президент шутит о собственной «незаменимости». Политический анекдот эпохи.'
+  },
+  {
+    icon: '📉',
+    source: 'Рональд Рейган, 1980',
+    construction: 'Правило трёх',
+    text: '«Рецессия — это когда ваш сосед теряет работу. Депрессия — когда вы теряете свою. А восстановление — когда работу теряет Джимми Картер».',
+    detail: 'Три определения по нарастающей, третий — политический панчлайн. Смех — от неожиданного «третьего шага».'
+  },
+  {
+    icon: '🤠',
+    source: 'Уилл Роджерс, XX в.',
+    construction: 'Ирония',
+    text: '«Мы имеем лучших политиков, которые можно купить за деньги».',
+    detail: 'Ирония: «лучшие» и «купленные» соединяются в одном определении. Смех — от горькой правды.'
+  },
+  {
+    icon: '🔬',
+    source: 'Альберт Эйнштейн, XX в.',
+    construction: 'Гипербола',
+    text: '«Я не знаю, каким оружием будет вестись Третья мировая война, но Четвёртая — палками и камнями».',
+    detail: 'Гипербола: технологический прогресс доводится до абсурдного финала. Смех — от мрачной иронии.'
+  },
+  {
+    icon: '🏛️',
+    source: 'Диоген Синопский, IV в. до н.э.',
+    construction: 'Абсурд',
+    text: 'Диоген днём ходил по городу с фонарём и говорил: «Ищу человека».',
+    detail: 'Абсурдный жест как шутка: философ ищет «человека» среди людей. Смех — от несоответствия цели и средства.'
+  },
+  {
+    icon: '🧙',
+    source: 'Сократ, V в. до н.э. (по Платону)',
+    construction: 'Ирония',
+    text: '«Я знаю, что ничего не знаю».',
+    detail: 'Сократическая ирония: утверждение о незнании парадоксально является формой знания. Смех — от философского выверта.'
+  },
+  {
+    icon: '🗿',
+    source: 'Эразм Роттердамский, «Адагии», 1500 (пословица)',
+    construction: 'Ирония',
+    text: '«В стране слепых одноглазый — король».',
+    detail: 'Ирония: пословица о преимуществе в мире недостатков. Эразм включил её в сборник «Адагии», но это народная мудрость.'
+  },
+  {
+    icon: '🎭',
+    source: 'Мольер, «Мещанин во дворянстве», 1670 (приписывается)',
+    construction: 'Ирония',
+    text: '«Я беру своё добро там, где его нахожу».',
+    detail: 'Ирония: оправдание присвоения чужого. Смех — от циничной откровенности.'
+  },
+  {
+    icon: '💬',
+    source: 'Джордж Бернард Шоу, XX в.',
+    construction: 'Парадокс',
+    text: '«Будь собой, прочие роли уже заняты».',
+    detail: 'Парадокс: призыв к individuality звучит как «роль». Смех — от логического выверта.'
+  },
+  {
+    icon: '⏳',
+    source: 'Цицерон, по Анниану',
+    construction: 'Ирония',
+    text: 'О консульстве Ватиния, которое длилось всего несколько дней, Цицерон пошутил: «Великое чудо произошло в год Ватиния, ибо при нём не было ни зимы, ни весны, ни лета, ни осени».',
+    detail: 'Ирония: консульство было настолько коротким, что «не вместило» ни одного времени года. Смех — от преувеличения.'
+  },
+  {
+    icon: '📚',
+    source: 'Марк Твен, XX в.',
+    construction: 'Ирония / парадокс',
+    text: '«Когда мне было четырнадцать, мой отец был так глуп, что я с трудом переносил его; но когда мне исполнился двадцать один год, я был изумлён, насколько этот старый человек поумнел за последние семь лет».',
+    detail: 'Ирония: «поумнел» не отец, а сам рассказчик. Смех — от узнавания взросления.'
+  },
+  {
+    icon: '📖',
+    source: 'Марк Твен, XX в.',
+    construction: 'Парадокс',
+    text: '«Классика — то, что каждый считает нужным прочесть и никто не читает».',
+    detail: 'Парадокс: всеобщее «должен» и всеобщее «не делаю». Смех — от точности наблюдения.'
+  },
+  {
+    icon: '🗣️',
+    source: 'Джордж Бернард Шоу, XX в.',
+    construction: 'Парадокс',
+    text: '«Мой способ шутить — это говорить правду. На свете нет ничего смешнее».',
+    detail: 'Парадокс: правда одновременно и серьезна, и смешна. Смех — от неожиданного определения юмора.'
+  },
+  {
+    icon: '🧪',
+    source: 'Альберт Эйнштейн, XX в.',
+    construction: 'Самоирония',
+    text: 'Школьница пожаловалась Эйнштейну, что математика даётся ей с трудом. Он ответил: «Не огорчайтесь. Поверьте, мои трудности ещё более велики».',
+    detail: 'Самоирония великого учёного снимает напряжение и поддерживает. Смех — от неожиданного «равенства».'
+  },
+  {
+    icon: '🕊️',
+    source: 'Альберт Эйнштейн, XX в.',
+    construction: 'Ирония',
+    text: '«Мы же объединяем теорию и практику: ничего не работает... и никто не знает, почему!»',
+    detail: 'Ирония над сложностью науки. Смех — от честного признания.'
+  },
+  {
+    icon: '🪓',
+    source: 'Авраам Линкольн, XIX в.',
+    construction: 'Самоирония / гипербола',
+    text: '«Дайте мне шесть часов, чтобы срубить дерево, и я потрачу первые четыре на заточку топора».',
+    detail: 'Преувеличение важности подготовки. Смех — от узнавания ситуации, когда подготовка занимает больше времени, чем сама работа.'
+  },
+  {
+    icon: '🐟',
+    source: 'Бенджамин Франклин, XVIII в.',
+    construction: 'Неожиданное сравнение',
+    text: '«Гости, как и рыба, начинают плохо пахнуть на третий день».',
+    detail: 'Сравнение людей с рыбой. Смех — от неожиданного и точного наблюдения.'
+  },
+  {
+    icon: '📜',
+    source: 'Оскар Уайльд, XX в.',
+    construction: 'Парадокс',
+    text: '«У меня нет ничего, чтобы заявить, кроме своей гениальности».',
+    detail: 'Парадокс: на таможне обычно заявляют ценные вещи, а Уайльд заявляет «гениальность». Смех — от самоиронии и наглости одновременно.'
+  },
+  {
+    icon: '📚',
+    source: 'Алексей Толстой, «Золотой ключик, или Приключения Буратино», 1936',
+    construction: 'Гипербола / самоирония',
+    text: '«Сейчас мы разыграем перед вами комедию под названием: „Девочка с голубыми волосами, или Тридцать три подзатыльника“. Меня будут колотить палкой, давать пощёчины и подзатыльники. Это очень смешная комедия…»',
+    detail: 'Гипербола и самоирония: персонаж называет «очень смешной комедией» то, что на самом деле является наказанием. Смех — от неожиданного контраста.'
+  },
+  {
+    icon: '🐻',
+    source: 'Алан Милн, «Винни-Пух и все-все-все», 1926',
+    construction: 'Абсурд / игра слов',
+    text: '«— Это всё потому, что кто-то слишком много ест! — сказал Пух, глядя на свой живот».',
+    detail: 'Самоирония в сочетании с абсурдом: герой сам является причиной проблемы, но говорит о ней как о чужой вине. Смех — от узнавания.'
+  },
+  {
+    icon: '🏚️',
+    source: 'Эдуард Успенский, «Дядя Фёдор, пёс и кот», 1974',
+    construction: 'Абсурд / неожиданное сравнение',
+    text: '«А вот почему твои глупости всегда правильными бывают, этого я понять не могу. Тьфу».',
+    detail: 'Парадокс: глупости оказываются «правильными». Смех — от неожиданного соединения противоположностей.'
+  },
+  {
+    icon: '🧒',
+    source: 'Виктор Драгунский, «Денискины рассказы», 1959',
+    construction: 'Гипербола / самоирония',
+    text: '«Я бы увильнул, я сказал бы: „А на эту картину людям после семидесяти лет вход воспрещён. Сиди дома, гулёна!“»',
+    detail: 'Детская логика и гипербола: ребёнок придумывает абсурдное правило, чтобы избежать скучного мероприятия. Смех — от узнавания.'
+  },
+  {
+    icon: '🐱',
+    source: 'Эдуард Успенский, «Дядя Фёдор, пёс и кот»',
+    construction: 'Ирония / парадокс',
+    text: '«— А ты не о красоте думай, — кричит кот, — а о том, что они бесплатные! Сейчас, между прочим, пятилетка экономии».',
+    detail: 'Практичность кота Матроскина доведена до абсурда. Смех — от неожиданного поворота в бытовой ситуации.'
+  },
+  {
+    icon: '🎬',
+    source: '«Приключения Буратино» (фильм, 1975)',
+    construction: 'Ирония / гипербола',
+    text: '«— Послушай, Буратино, брось баловаться, иди в школу. — Ну тогда иди домой и не порти нам праздник своим мрачным настроением... Это очень смешная комедия...»',
+    detail: 'Ирония: взрослый предлагает «серьёзное» дело (школу), а ребёнок называет это «мрачным настроением». Смех — от несовпадения ожиданий.'
+  },
+  {
+    icon: '🐕',
+    source: '«Бобик в гостях у Барбоса» (мультфильм, 1977)',
+    construction: 'Абсурд / гипербола',
+    text: '«— Опаздываем, все вкусное съедят!»',
+    detail: 'Преувеличение: страх опоздать к еде доведён до абсурда. Смех — от узнавания знакомого чувства.'
+  },
+  {
+    icon: '🐈',
+    source: '«Трое из Простоквашино» (мультфильм, 1978)',
+    construction: 'Игра слов / абсурд',
+    text: '«— Неправильно ты, дядя Фёдор, бутерброд ешь. Ты его колбасой на язык кладёшь. Так вкуснее!»',
+    detail: 'Абсурдный совет, который переворачивает привычное действие. Смех — от неожиданности.'
+  },
+  {
+    icon: '🐒',
+    source: '«38 попугаев» (мультфильм, 1976)',
+    construction: 'Абсурд / игра слов',
+    text: '«— Я не могу об одном и том же думать два раза».',
+    detail: 'Парадокс: персонаж отказывается думать об одном и том же, хотя это естественный процесс. Смех — от неожиданной «логики».'
+  },
+  {
+    icon: '🦉',
+    source: '«Винни-Пух» (мультфильм, 1969)',
+    construction: 'Абсурд / неожиданное сравнение',
+    text: '«— Скажи мне, милый ребёнок: в каком ухе у меня жужжжит? — В левом!»',
+    detail: 'Абсурдный вопрос и не менее абсурдный ответ. Смех — от нарушения привычной логики.'
+  },
+  {
+    icon: '👑',
+    source: '«Малыш и Карлсон» (мультфильм, 1968)',
+    construction: 'Ирония / самоирония',
+    text: '«— Свершилось чудо! Друг спас жизнь друга!»',
+    detail: 'Пафосная фраза в бытовой ситуации. Смех — от несоответствия масштаба события и реакции.'
+  },
+  {
+    icon: '🤴',
+    source: '«Золушка» (фильм, 1947)',
+    construction: 'Ирония / гипербола',
+    text: '«— Я не волшебник, я только учусь».',
+    detail: 'Самоирония и скромность в момент, когда герой совершает «волшебство». Смех — от неожиданной честности.'
+  }
+];
+
+/* ================================================================
+   ПЕРЕКЛЮЧЕНИЕ ТАБОВ
+================================================================ */
+function switchTab(tabName, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabName + 'Tab').classList.add('active');
+  playSound('click');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ================================================================
+   РЕНДЕР ВРЕМЕННОЙ ЛИНИИ
+================================================================ */
+function renderTimeline() {
+  const container = document.getElementById('timelineContainer');
+  container.innerHTML = '';
+  timelineData.forEach((ev, i) => {
+    const div = document.createElement('div');
+    div.className = 'tl-event';
+    div.innerHTML = `
+      <div class="tl-card" onclick="expandTimeline(this, ${i})">
+        <div class="tl-year">${ev.year}</div>
+        <div class="tl-name">${ev.name}</div>
+        <div class="tl-theory">${ev.theory}</div>
+        <div class="tl-quote">${ev.quote}</div>
+        <div class="tl-detail">${ev.detail}</div>
+        <div class="tl-hint"><span class="hint-icon">👇</span><span class="hint-text">Нажми, чтобы узнать подробнее</span></div>
+      </div>
+    `;
+    container.appendChild(div);
+  });
+}
+
+function expandTimeline(card, idx) {
+  const parent = card.parentElement;
+  const wasExpanded = card.classList.contains('expanded');
+  card.classList.toggle('expanded');
+  if (!wasExpanded) {
+    parent.classList.add('studied');
+    card.querySelector('.hint-text').textContent = 'Развёрнуто';
+    card.querySelector('.hint-icon').textContent = '✓';
+    updateTimelineProgress();
+    playSound('ok');
+    spawnStars(6);
+  } else {
+    card.querySelector('.hint-text').textContent = 'Нажми, чтобы узнать подробнее';
+    card.querySelector('.hint-icon').textContent = '👇';
+  }
+}
+
+function updateTimelineProgress() {
+  const studied = document.querySelectorAll('.tl-event.studied').length;
+  document.getElementById('tlProgress').textContent = studied;
+  if (studied === timelineData.length) {
+    setTimeout(() => { spawnStars(30); playSound('victory'); }, 300);
+  }
+}
+
+/* ================================================================
+   РЕНДЕР ШУТОК
+================================================================ */
+function renderJokes() {
+  const container = document.getElementById('jokesContainer');
+  container.innerHTML = '';
+  jokesData.forEach((joke, i) => {
+    const card = document.createElement('div');
+    card.className = 'joke-card';
+    card.innerHTML = `
+      <div class="joke-num">${String(i + 1).padStart(2, '0')}</div>
+      <div class="joke-icon">${joke.icon}</div>
+      <div class="joke-source">${joke.source}</div>
+      <div class="joke-construction-tag">${joke.construction}</div>
+      <div class="joke-text">${joke.text}</div>
+      <div class="joke-reveal">
+        <div class="joke-reveal-title">💡 Почему это работает</div>
+        <div class="joke-reveal-text">${joke.detail}</div>
+      </div>
+      <div class="joke-hint"><span class="joke-hint-icon">👆</span><span class="joke-hint-text">Нажми — покажу конструкцию</span></div>
+    `;
+    card.addEventListener('click', () => expandJoke(card, i));
+    container.appendChild(card);
+  });
+}
+
+function expandJoke(card, idx) {
+  const wasExpanded = card.classList.contains('expanded');
+  card.classList.toggle('expanded');
+  if (!wasExpanded) {
+    card.classList.add('studied');
+    card.querySelector('.joke-hint-text').textContent = 'Конструкция раскрыта';
+    card.querySelector('.joke-hint-icon').textContent = '✓';
+    updateJokesProgress();
+    playSound('ok');
+    spawnStars(6);
+  } else {
+    card.querySelector('.joke-hint-text').textContent = 'Нажми — покажу конструкцию';
+    card.querySelector('.joke-hint-icon').textContent = '👆';
+  }
+}
+
+function updateJokesProgress() {
+  const studied = document.querySelectorAll('.joke-card.studied').length;
+  document.getElementById('jokeProgress').textContent = studied;
+  if (studied === jokesData.length) {
+    setTimeout(() => { spawnStars(40); playSound('victory'); }, 300);
+  }
+}
+
+/* ================================================================
+   РЕКЛАМА
+================================================================ */
+function toggleAd(e) {
+  if (e) e.stopPropagation();
+  const ad = document.getElementById('cornerAd');
+  ad.classList.toggle('collapsed');
+  try { localStorage.setItem('adCollapsedHumor', ad.classList.contains('collapsed') ? '1' : '0'); } catch(err) {}
+}
+
+(function initAd() {
+  try {
+    if (localStorage.getItem('adCollapsedHumor') === '1') {
+      document.getElementById('cornerAd').classList.add('collapsed');
+    }
+  } catch(err) {}
+  document.getElementById('cornerAd').addEventListener('click', (e) => {
+    const ad = document.getElementById('cornerAd');
+    if (ad.classList.contains('collapsed')) {
+      ad.classList.remove('collapsed');
+      try { localStorage.setItem('adCollapsedHumor', '0'); } catch(err) {}
+    }
+  });
+})();
+
+/* ================================================================
+   ЗВУКИ И ЭФФЕКТЫ
+================================================================ */
+let audioCtx;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    if (type === 'ok') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.15);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+    } else if (type === 'click') {
+      osc.type = 'sine'; osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+      osc.start(); osc.stop(audioCtx.currentTime + 0.08);
+    } else if (type === 'victory') {
+      [523, 659, 784, 1046, 1318].forEach((freq, i) => {
+        setTimeout(() => {
+          const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+          o.connect(g); g.connect(audioCtx.destination);
+          o.type = 'sine'; o.frequency.value = freq;
+          g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+          o.start(); o.stop(audioCtx.currentTime + 0.4);
+        }, i * 120);
+      });
+    }
+  } catch(e) {}
+}
+
+function spawnStars(count) {
+  const emojis = ['⭐','✨','🌟','💫','🎉','😂','🎭','🏆'];
+  for (let i = 0; i < count; i++) {
+    const s = document.createElement('div');
+    s.className = 'confetti';
+    s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    s.style.left = (window.innerWidth / 2) + 'px';
+    s.style.top = (window.innerHeight / 2) + 'px';
+    s.style.fontSize = (16 + Math.random() * 16) + 'px';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 100 + Math.random() * 300;
+    s.style.setProperty('--tx', (Math.cos(angle) * dist) + 'px');
+    s.style.setProperty('--ty', (Math.sin(angle) * dist) + 'px');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1800);
+  }
+}
+
+/* ================================================================
+   СТАРТ
+================================================================ */
+renderTimeline();
+renderJokes();
+</script>
+</body>
+</html>
